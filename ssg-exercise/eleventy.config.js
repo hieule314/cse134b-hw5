@@ -5,6 +5,7 @@ export default function (eleventyConfig) {
     "../styles.css": "styles.css",
     "../theme.js": "theme.js",
     "../portfolio.js": "portfolio.js",
+    "../lofi-scene.js": "lofi-scene.js",
     "../projects.html": "projects.html",
     "../experiments.html": "experiments.html",
     "../dog-photos.js": "dog-photos.js",

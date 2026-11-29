@@ -238,42 +238,9 @@ main.home-page { padding-block: 0; }
 .about-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 2rem; }
 .about-layout p { max-width: 60ch; }
 .about-layout strong { color: var(--forest); }
-.lofi-scene { position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--rule); box-shadow: 6px 6px 0 var(--fern); }
+.lofi-scene { position: relative; overflow: hidden; border: 1px solid var(--rule); box-shadow: 6px 6px 0 var(--fern); }
 .lofi-scene img { width: 100%; }
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Move a feathered patch around the hand while the rest of the illustration stays still. */
-  @supports (mask-image: radial-gradient(black, transparent)) {
-    .lofi-scene::before {
-      position: absolute;
-      inset: 0;
-      background: url("assets/images/lofi-character.png") center / 100% 100% no-repeat;
-      mask-image: radial-gradient(ellipse 13% 19% at 35.5% 85.5%, #000 66%, transparent 100%);
-      transform-origin: 42% 91%;
-      animation: lofi-writing 7s ease-in-out infinite;
-      content: "";
-    }
-  }
-  .lofi-scene::after {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 30% 48% at 28% 25%, #fff0a048, transparent 100%);
-    mix-blend-mode: screen;
-    animation: lofi-light 9s ease-in-out infinite alternate;
-    content: "";
-  }
-}
-@keyframes lofi-writing {
-  0%, 18%, 75%, 100% { transform: none; }
-  29% { transform: translate(0.28%, 0.16%) rotate(1.8deg); }
-  41% { transform: translate(0.55%, 0.08%) rotate(0.5deg); }
-  52% { transform: translate(0.37%, -0.1%) rotate(1.3deg); }
-  63% { transform: translate(0.2%, 0.1%) rotate(-1deg); }
-}
-@keyframes lofi-light {
-  from { opacity: 0.12; }
-  to { opacity: 0.48; }
-}
+.lofi-writing-layer { position: absolute; pointer-events: none; }
 
 .skills-rows { display: grid; gap: 1.25rem; min-width: 0; }
 .skill-row { min-width: 0; }
