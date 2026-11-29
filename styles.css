@@ -162,7 +162,8 @@ body > footer p { margin: 0; }
 main > section + section { margin-top: 4rem; }
 main > p { max-width: 65ch; }
 main > h1 + p { color: var(--muted); font-size: 1.1rem; }
-.experience-section h2 { margin: 0; }
+.experience-section > .stage-heading { justify-self: center; text-align: center; }
+.experience-section .eyebrow { justify-content: center; }
 .experience-list {
   --timeline-x: 50%;
   --timeline-marker: 2.2rem;
