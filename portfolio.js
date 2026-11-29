@@ -61,6 +61,42 @@
 
   setupHeroTyping();
 
+  function setupExperienceProgress() {
+    const timeline = document.querySelector(".experience-list");
+    if (!timeline) return;
+
+    const markers = [...timeline.querySelectorAll(".experience-marker")];
+    if (markers.length === 0) return;
+    let scheduled = false;
+
+    function updateProgress() {
+      scheduled = false;
+      const readingLine = window.innerHeight * 0.58;
+      const positions = markers.map(marker => {
+        const { top, height } = marker.getBoundingClientRect();
+        return top + height / 2;
+      });
+      const end = timeline.getBoundingClientRect().bottom;
+      const fill = Math.max(0, Math.min(readingLine, end) - positions[0]);
+      timeline.style.setProperty("--experience-progress", `${fill}px`);
+      markers.forEach((marker, index) => marker.toggleAttribute("data-reached", positions[index] <= readingLine));
+    }
+
+    function scheduleProgress() {
+      if (scheduled) return;
+      scheduled = true;
+      window.requestAnimationFrame(updateProgress);
+    }
+
+    window.addEventListener("scroll", scheduleProgress, { passive: true });
+    window.addEventListener("resize", scheduleProgress);
+    window.addEventListener("pageshow", scheduleProgress);
+    if ("ResizeObserver" in window) new ResizeObserver(scheduleProgress).observe(document.body);
+    scheduleProgress();
+  }
+
+  setupExperienceProgress();
+
   const toolkit = document.querySelector(".toolkit");
   if (!toolkit) return;
 
