@@ -13,8 +13,7 @@
 
   function setupHeroTyping() {
     const text = document.querySelector(".hero-typing-text");
-    const button = document.querySelector(".hero-typing-toggle");
-    if (!text || !button) return;
+    if (!text) return;
 
     const phrases = [
       "Building with AI",
@@ -26,7 +25,6 @@
     let phraseIndex = 0;
     let visibleCharacters = phrases[0].length;
     let deleting = true;
-    let paused = false;
     let timer;
 
     function typeNextCharacter() {
@@ -48,8 +46,7 @@
 
     function updateTypingMotion() {
       window.clearTimeout(timer);
-      button.hidden = reducedMotion.matches;
-      if (paused || reducedMotion.matches) {
+      if (reducedMotion.matches) {
         text.textContent = phrases[phraseIndex];
         visibleCharacters = phrases[phraseIndex].length;
         deleting = true;
@@ -58,12 +55,6 @@
       timer = window.setTimeout(typeNextCharacter, readingTime);
     }
 
-    button.addEventListener("click", () => {
-      paused = !paused;
-      button.textContent = paused ? "▶" : "Ⅱ";
-      button.setAttribute("aria-label", paused ? "Resume typing animation" : "Pause typing animation");
-      updateTypingMotion();
-    });
     reducedMotion.addEventListener("change", updateTypingMotion);
     updateTypingMotion();
   }
